@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import lotteryCover from '../assets/lottery_cover.png';
+import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const ScratchCard = ({
     width,

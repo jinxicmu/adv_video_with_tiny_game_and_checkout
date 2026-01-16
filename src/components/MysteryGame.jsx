@@ -1,9 +1,4 @@
-
-import React, { useState, useEffect, useRef } from 'react';
-import ScratchCard from './ScratchCard';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Hand } from 'lucide-react'; // For finger hint
-import winSound from '../assets/win.mp3';
+import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const MysteryGame = ({ onWin }) => {
     useEffect(() => { console.log("MysteryGame MOUNTED at", new Date().toISOString()); }, []);
@@ -50,9 +45,7 @@ const MysteryGame = ({ onWin }) => {
         setGameActive(false);
 
         // Success Haptics (Addictive pattern: short-short-long)
-        if (navigator.vibrate) {
-            navigator.vibrate([80, 50, 80, 50, 250]);
-        }
+        triggerHaptic(HAPTIC_PATTERNS.WIN_PULSE);
 
         // Play Win Sound
         winAudioRef.current.play().catch(e => console.log("Win sound failed:", e));
