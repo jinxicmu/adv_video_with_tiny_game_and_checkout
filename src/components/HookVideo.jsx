@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Play, Volume2, VolumeX } from 'lucide-react';
+import hookVideo from '../assets/hook.mp4';
 
 const HookVideo = ({ onComplete }) => {
     const videoRef = useRef(null);
@@ -55,7 +56,7 @@ const HookVideo = ({ onComplete }) => {
         >
             <video
                 ref={videoRef}
-                src="/assets/hook.mp4"
+                src={hookVideo}
                 className="w-full h-full object-cover"
                 playsInline
                 muted={isMuted}

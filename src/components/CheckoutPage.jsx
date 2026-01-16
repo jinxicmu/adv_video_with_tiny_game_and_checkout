@@ -4,10 +4,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 import { policies } from '../data/policies';
 
+import scrubber1 from '../assets/dovety_spin_scrubber/scrubber1.png';
+import scrubber2 from '../assets/dovety_spin_scrubber/scrubber2.png';
+import scrubber3 from '../assets/dovety_spin_scrubber/scrubber3.png';
+import zarliLogo from '../assets/zarli_logo_white_z.png';
+import dovetyLogo from '../assets/dovety_logo.png';
+
 const productImages = [
-    "/assets/dovety_spin_scrubber/scrubber1.png",
-    "/assets/dovety_spin_scrubber/scrubber2.png",
-    "/assets/dovety_spin_scrubber/scrubber3.png"
+    scrubber1,
+    scrubber2,
+    scrubber3
 ];
 
 const CheckoutPage = () => {
@@ -93,7 +99,7 @@ const CheckoutPage = () => {
                         <div className="px-4 pt-4 pb-0">
                             <div className="flex items-center gap-1.5 bg-black/5 px-2 py-1 rounded-md w-fit">
                                 <div className="w-4 h-4 rounded-full bg-black flex items-center justify-center">
-                                    <img src="/assets/zarli_logo_white_z.png" alt="Zarli" className="w-2.5 h-2.5 object-contain" />
+                                    <img src={zarliLogo} alt="Zarli" className="w-2.5 h-2.5 object-contain" />
                                 </div>
                                 <span className="text-[10px] font-semibold text-gray-700">Verified Merchant by Zarli</span>
                                 <ShieldCheck size={10} className="text-blue-600 fill-blue-600/10" />
@@ -143,7 +149,7 @@ const CheckoutPage = () => {
                                     <h3 className="font-semibold text-gray-900 leading-tight">Dovety - Electric Spin Scrubber</h3>
                                     <div className="flex items-center gap-1 mt-0.5">
                                         <span className="text-gray-500 text-[10px]">Sold by:</span>
-                                        <img src="/assets/dovety_logo.png" alt="Dovety" className="h-4 object-contain opacity-80" />
+                                        <img src={dovetyLogo} alt="Dovety" className="h-4 object-contain opacity-80" />
                                     </div>
                                 </div>
 

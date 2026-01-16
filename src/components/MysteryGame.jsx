@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+
+import React, { useState, useEffect, useRef } from 'react';
 import ScratchCard from './ScratchCard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Hand } from 'lucide-react'; // For finger hint
+import winSound from '../assets/win.mp3';
 
 const MysteryGame = ({ onWin }) => {
     useEffect(() => { console.log("MysteryGame MOUNTED at", new Date().toISOString()); }, []);
@@ -11,6 +13,9 @@ const MysteryGame = ({ onWin }) => {
     const [revealedCardId, setRevealedCardId] = useState(null);
     const [showHint, setShowHint] = useState(true);
     const [showWinOverlay, setShowWinOverlay] = useState(false);
+
+    // Audio Refs using imported asset (inlined)
+    const winAudioRef = useRef(new Audio(winSound));
 
     // Cards state
     const cards = [1, 2, 3, 4];
@@ -49,6 +54,9 @@ const MysteryGame = ({ onWin }) => {
             navigator.vibrate([80, 50, 80, 50, 250]);
         }
 
+        // Play Win Sound
+        winAudioRef.current.play().catch(e => console.log("Win sound failed:", e));
+
         // Start animation
         setShowWinOverlay(true);
         setTimeout(() => {
@@ -71,7 +79,7 @@ const MysteryGame = ({ onWin }) => {
             {/* Header / Timer */}
             <div className="absolute top-8 w-full px-6 flex justify-between items-center z-20">
                 <h2 className="text-white text-xl font-bold">Scratch & Win!</h2>
-                <div className={`text-3xl font-mono font-bold ${timeLeft <= 3 ? 'text-red-500 animate-pulse' : 'text-yellow-400'}`}>
+                <div className={`text - 3xl font - mono font - bold ${timeLeft <= 3 ? 'text-red-500 animate-pulse' : 'text-yellow-400'} `}>
                     00:{timeLeft.toString().padStart(2, '0')}
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
+import lotteryCover from '../assets/lottery_cover.png';
 
 const ScratchCard = ({
     width,
@@ -24,7 +25,7 @@ const ScratchCard = ({
 
         // Load Lottery Ticket Cover
         const image = new Image();
-        image.src = "/assets/lottery_cover.png";
+        image.src = lotteryCover;
         image.onload = () => {
             // Draw image to cover the canvas
             ctx.drawImage(image, 0, 0, width, height);
