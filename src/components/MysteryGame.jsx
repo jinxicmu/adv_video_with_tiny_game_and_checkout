@@ -1,3 +1,8 @@
+import React, { useState, useEffect, useRef } from 'react';
+import ScratchCard from './ScratchCard';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Hand } from 'lucide-react'; // For finger hint
+import winSound from '../assets/win.mp3';
 import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const MysteryGame = ({ onWin }) => {
