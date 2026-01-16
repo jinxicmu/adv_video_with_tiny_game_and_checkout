@@ -38,18 +38,20 @@ cd game_mystery_scratch_off
 npm install
 ```
 
-### Running Locally
+### Running Locally (Watch Mode)
 
 ```bash
-# Start development server
+# Start development server & Auto-Build
 npm run dev
 ```
-Access the app at `http://localhost:5173`.
+- Access the app at `http://localhost:5173`
+- The `dist/index.html` single-file build will be **automatically regenerated** on every file save.
 
 ### Building for Production
 
 ```bash
-# Create production build
+# Create optimized production build
 npm run build
 ```
-The output will be in the `dist/` folder, ready for deployment.
+The output will be a **Single-File HTML** at `dist/index.html`. 
+This file contains all code, assets, audio, and video inlined (base64) and can be deployed anywhere (ad servers, iframes, etc).
