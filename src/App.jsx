@@ -2,18 +2,31 @@ import React, { useState } from 'react';
 import HookVideo from './components/HookVideo';
 import MysteryGame from './components/MysteryGame';
 import CheckoutPage from './components/CheckoutPage';
+import FlyingCoupon from './components/FlyingCoupon';
 import { motion, AnimatePresence } from 'framer-motion';
 
 function App() {
   // Game Phases: 'HOOK' -> 'GAME' -> 'CHECKOUT'
   const [phase, setPhase] = useState('HOOK');
+  const [showFlyingCoupon, setShowFlyingCoupon] = useState(false);
+  const [triggerDiscountAnim, setTriggerDiscountAnim] = useState(false);
+  const [savingsPosition, setSavingsPosition] = useState(null);
 
   const handleHookComplete = () => {
     setPhase('GAME');
   };
 
   const handleGameComplete = () => {
-    setPhase('CHECKOUT');
+    setShowFlyingCoupon(true);
+    // Slight delay before switching phase so the coupon starts flying as the page transitions
+    setTimeout(() => {
+      setPhase('CHECKOUT');
+    }, 100);
+  };
+
+  const handleCouponComplete = () => {
+    setShowFlyingCoupon(false);
+    setTriggerDiscountAnim(true);
   };
 
   return (
@@ -51,10 +64,21 @@ function App() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeInOut" }}
           >
-            <CheckoutPage />
+            <CheckoutPage
+              triggerDiscountAnim={triggerDiscountAnim}
+              onSavingsPositionReady={setSavingsPosition}
+            />
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Flying Coupon Overlay */}
+      {showFlyingCoupon && (
+        <FlyingCoupon
+          onComplete={handleCouponComplete}
+          targetPosition={savingsPosition}
+        />
+      )}
     </div>
   );
 }
