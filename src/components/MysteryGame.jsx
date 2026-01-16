@@ -7,7 +7,6 @@ import winSound from '../assets/win.mp3';
 import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const MysteryGame = ({ onWin }) => {
-    useEffect(() => { console.log("MysteryGame MOUNTED at", new Date().toISOString()); }, []);
     const [timeLeft, setTimeLeft] = useState(10);
     const [gameActive, setGameActive] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
@@ -67,10 +66,6 @@ const MysteryGame = ({ onWin }) => {
         if (!gameActive) return;
         setIsPaused(interacting);
         if (interacting && showHint) setShowHint(false);
-    };
-
-    const onCardInteract = () => {
-        // Legacy handled by handleInteraction now
     };
 
     return (

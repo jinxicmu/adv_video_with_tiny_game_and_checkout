@@ -171,9 +171,9 @@ const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady }) => {
                                 {/* Title & Sold By */}
                                 <div className="mb-1 shrink-0">
                                     <h3 className="font-bold text-gray-900 leading-tight text-base">Electric Spin Scrubber</h3>
-                                    <div className="flex items-center gap-1 mt-1">
-                                        <div className="w-3 h-3 rounded-full bg-gray-100 overflow-hidden">
-                                            <img src={dovetyLogo} alt="Dovety" className="w-full h-full object-cover opacity-80" />
+                                    <div className="flex items-center gap-1.5 mt-1">
+                                        <div className="w-4 h-4 rounded-full bg-white overflow-hidden border border-gray-200 flex items-center justify-center">
+                                            <img src={dovetyLogo} alt="Dovety" className="w-full h-full object-contain" />
                                         </div>
                                         <span className="text-gray-500 text-[10px] font-medium">Official Store</span>
                                     </div>
