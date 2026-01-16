@@ -19,8 +19,12 @@ const productImages = [
 const CheckoutPage = () => {
     const [activePolicy, setActivePolicy] = React.useState(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [quantity, setQuantity] = useState(1);
     const touchStartX = useRef(null);
     const touchEndX = useRef(null);
+
+    const basePrice = 24.99;
+    const originalPrice = 49.99;
 
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % productImages.length);
@@ -30,7 +34,12 @@ const CheckoutPage = () => {
         setCurrentImageIndex((prev) => (prev - 1 + productImages.length) % productImages.length);
     };
 
-    // Swipe handlers
+    const handleQuantityChange = (delta) => {
+        setQuantity(prev => Math.max(1, Math.min(10, prev + delta)));
+    };
+
+    // ... (swipe handlers remain same)
+
     const onTouchStart = (e) => {
         touchEndX.current = null;
         touchStartX.current = e.targetTouches[0].clientX;
@@ -67,7 +76,7 @@ const CheckoutPage = () => {
             {/* Main Content - Flex Column to Fit Screen */}
             <div className="flex-1 px-4 py-2 w-full max-w-md mx-auto flex flex-col min-h-0">
 
-                {/* Trust Badges (Compact) */}
+                {/* Trust Badges (Compact) ... (unchanged) */}
                 <div className="bg-[#FFF9F5] rounded-xl p-2 flex justify-between items-center divide-x divide-gray-200 shadow-sm shrink-0 mb-2">
                     {/* Free Shipping */}
                     <div className="flex-1 px-1 flex flex-col items-center text-center gap-0.5">
@@ -75,14 +84,12 @@ const CheckoutPage = () => {
                         <span className="text-green-600 font-bold text-[9px] leading-tight">Free Shipping</span>
                         <span className="text-green-600/80 text-[7px] leading-tight">30-day refund</span>
                     </div>
-
                     {/* Delivery Guarantee */}
                     <div className="flex-1 px-1 flex flex-col items-center text-center gap-0.5">
                         <ShieldCheck className="text-gray-700" size={14} />
                         <span className="text-gray-800 font-bold text-[9px] leading-tight">Guarantee</span>
                         <span className="text-gray-500 text-[7px] leading-tight">Refund for issues</span>
                     </div>
-
                     {/* Secure Privacy */}
                     <div className="flex-1 px-1 flex flex-col items-center text-center gap-0.5">
                         <Lock className="text-gray-700" size={14} />
@@ -169,14 +176,28 @@ const CheckoutPage = () => {
                                 </div>
 
 
-                                <div className="flex flex-col gap-1 shrink-0 bg-red-50/50 p-2 rounded-lg border border-red-100/50">
+                                <div className="flex flex-col gap-2 shrink-0">
                                     <div className="flex items-baseline gap-2">
-                                        <span className="font-black text-gray-900 text-2xl tracking-tight">$24.99</span>
-                                        <span className="text-xs text-gray-400 line-through font-medium">$49.99</span>
+                                        <span className="font-black text-gray-900 text-2xl tracking-tight">${basePrice}</span>
+                                        <span className="text-xs text-gray-400 line-through font-medium">${originalPrice}</span>
                                     </div>
-                                    <span className="text-[10px] font-bold text-red-600 flex items-center gap-1">
-                                        🔥 Limited Time Offer
-                                    </span>
+
+                                    {/* Quantity Selector */}
+                                    <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-1 w-fit border border-gray-100">
+                                        <button
+                                            onClick={() => handleQuantityChange(-1)}
+                                            className="w-6 h-6 flex items-center justify-center bg-white rounded-md shadow-sm border border-gray-200 text-gray-600 font-bold active:bg-gray-50"
+                                        >
+                                            -
+                                        </button>
+                                        <span className="text-sm font-bold text-gray-900 w-4 text-center">{quantity}</span>
+                                        <button
+                                            onClick={() => handleQuantityChange(1)}
+                                            className="w-6 h-6 flex items-center justify-center bg-black text-white rounded-md shadow-sm font-bold active:bg-gray-800"
+                                        >
+                                            +
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -186,11 +207,11 @@ const CheckoutPage = () => {
                     <div className="bg-gray-50 px-5 py-3 border-t border-gray-100 text-xs shrink-0">
                         <div className="flex justify-between mb-1 text-gray-500">
                             <span>Subtotal</span>
-                            <span>$49.99</span>
+                            <span>${(originalPrice * quantity).toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between mb-1 text-green-600 font-medium">
                             <span>Savings</span>
-                            <span>-$25.00</span>
+                            <span>-${((originalPrice - basePrice) * quantity).toFixed(2)}</span>
                         </div>
                         <div className="flex justify-between mb-1 text-gray-500">
                             <span>Shipping</span>
@@ -199,7 +220,7 @@ const CheckoutPage = () => {
                         <div className="border-t border-gray-200 my-2"></div>
                         <div className="flex justify-between items-center text-gray-900">
                             <span className="font-medium">Total</span>
-                            <span className="font-black text-xl">$24.99</span>
+                            <span className="font-black text-xl">${(basePrice * quantity).toFixed(2)}</span>
                         </div>
                     </div>
                 </div>
@@ -207,11 +228,10 @@ const CheckoutPage = () => {
                 {/* Secure Payment Section - Fixed at bottom of flex container */}
                 <div className="space-y-3 mt-auto shrink-0 pb-2">
                     {/* Apple Pay Button */}
-                    <button className="w-full bg-black hover:bg-gray-800 text-white h-14 rounded-2xl flex items-center justify-center gap-2.5 transition-all active:scale-[0.98] shadow-lg shadow-black/10 border border-black/5 group">
-                        <span className="font-bold text-xl tracking-wide">Buy Now</span>
-                        <div className="w-px h-5 bg-white/20 mx-1"></div>
+                    <button className="w-full bg-black hover:bg-gray-800 text-white h-14 rounded-2xl flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] shadow-lg shadow-black/10 border border-black/5 group">
+                        <span className="font-bold text-xl tracking-wide -mb-0.5">Pay with</span>
                         {/* Apple SVG Logo */}
-                        <svg className="h-6 w-auto fill-current" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
+                        <svg className="h-6 w-auto fill-current mb-0.5" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg">
                             <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.1-35.2-16.6-42.4-56.3-42.1-92.1zM268.1 78.5c17-25.6 13.4-45.7 30.2-54.8 16-10.4 46.2-27 75.6-22.7-3.2 42.6-26.5 76-50.6 88.1-18.7 10.4-38.6 19.3-55.2 22.7-5.3-26.4-4.8-28.5 0-33.3z" />
                         </svg>
                     </button>
