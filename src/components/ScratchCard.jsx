@@ -5,6 +5,7 @@ const ScratchCard = ({
     height,
     coverColor = "#CCCCCC",
     onReveal,
+    onInteract,
     isAutoRevealing = false
 }) => {
     const canvasRef = useRef(null);
@@ -12,6 +13,7 @@ const ScratchCard = ({
     const [isRevealed, setIsRevealed] = useState(false);
     const isDrawing = useRef(false);
     const lastPoint = useRef(null);
+    const lastHapticTime = useRef(0);
 
     // Initialize Canvas with Lottery Cover Image
     useEffect(() => {
@@ -116,9 +118,13 @@ const ScratchCard = ({
         isDrawing.current = true;
         lastPoint.current = getBrushPos(e);
 
+        onInteract && onInteract(true);
+
         // Haptic feedback on start scratch
         if (navigator.vibrate) navigator.vibrate(20);
     };
+
+
 
     const handleMouseMove = (e) => {
         if (!isDrawing.current || isRevealed || isAutoRevealing) return;
@@ -138,11 +144,19 @@ const ScratchCard = ({
         ctx.stroke();
 
         lastPoint.current = currentPoint;
+
+        // Continuous Haptic Feedback
+        const now = Date.now();
+        if (navigator.vibrate && now - lastHapticTime.current > 40) { // Throttle to ~25fps equivalent for haptics
+            navigator.vibrate(5); // Very short, sharp tick
+            lastHapticTime.current = now;
+        }
     };
 
     const handleMouseUp = () => {
         if (!isDrawing.current) return;
         isDrawing.current = false;
+        onInteract && onInteract(false);
         checkRevealProgress();
     };
 

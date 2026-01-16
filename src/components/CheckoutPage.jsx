@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { ShieldCheck, Check, Lock, Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 import { policies } from '../data/policies';
 
@@ -57,107 +58,40 @@ const CheckoutPage = () => {
                 </div>
             </div>
 
-            <div className="flex-1 p-6 max-w-md mx-auto w-full flex flex-col gap-6">
+            <div className="flex-1 p-4 max-w-md mx-auto w-full flex flex-col gap-4">
 
-                {/* Trust Badges (Relocated) */}
-                <div className="bg-[#FFF9F5] rounded-xl p-4 flex justify-between items-center divide-x divide-gray-200 shadow-sm">
+                {/* Trust Badges (Compact) */}
+                <div className="bg-[#FFF9F5] rounded-xl p-2.5 flex justify-between items-center divide-x divide-gray-200 shadow-sm">
                     {/* Free Shipping */}
-                    <div className="flex-1 px-2 flex flex-col items-center text-center gap-1">
-                        <Check className="text-green-600" size={20} />
-                        <span className="text-green-600 font-bold text-xs leading-tight">Free Shipping</span>
-                        <span className="text-green-600/80 text-[10px] leading-tight">30-day no delivery refund</span>
+                    <div className="flex-1 px-1 flex flex-col items-center text-center gap-0.5">
+                        <Check className="text-green-600" size={16} />
+                        <span className="text-green-600 font-bold text-[10px] leading-tight">Free Shipping</span>
+                        <span className="text-green-600/80 text-[8px] leading-tight">30-day no delivery refund</span>
                     </div>
 
                     {/* Delivery Guarantee */}
-                    <div className="flex-1 px-2 flex flex-col items-center text-center gap-1">
-                        <ShieldCheck className="text-gray-700" size={20} />
-                        <span className="text-gray-800 font-bold text-xs leading-tight">Delivery Guarantee</span>
-                        <span className="text-gray-500 text-[10px] leading-tight">Refund for any issue</span>
+                    <div className="flex-1 px-1 flex flex-col items-center text-center gap-0.5">
+                        <ShieldCheck className="text-gray-700" size={16} />
+                        <span className="text-gray-800 font-bold text-[10px] leading-tight">Delivery Guarantee</span>
+                        <span className="text-gray-500 text-[8px] leading-tight">Refund for any issue</span>
                     </div>
 
                     {/* Secure Privacy */}
-                    <div className="flex-1 px-2 flex flex-col items-center text-center gap-1">
-                        <Lock className="text-gray-700" size={20} />
-                        <span className="text-gray-800 font-bold text-xs leading-tight">Secure privacy</span>
-                        <span className="text-gray-500 text-[10px] leading-tight">Encrypted payment</span>
+                    <div className="flex-1 px-1 flex flex-col items-center text-center gap-0.5">
+                        <Lock className="text-gray-700" size={16} />
+                        <span className="text-gray-800 font-bold text-[10px] leading-tight">Secure privacy</span>
+                        <span className="text-gray-500 text-[8px] leading-tight">Encrypted payment</span>
                     </div>
                 </div>
 
                 {/* Order Summary Card */}
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="p-4 flex gap-4">
-                        {/* Image Carousel */}
-                        <div
-                            className="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative group touch-pan-y border border-gray-200"
-                            onTouchStart={onTouchStart}
-                            onTouchMove={onTouchMove}
-                            onTouchEnd={onTouchEnd}
-                        >
-                            <img
-                                src={productImages[currentImageIndex]}
-                                alt={`Spin Scrubber view ${currentImageIndex + 1}`}
-                                className="w-full h-full object-contain mix-blend-multiply transition-opacity duration-300"
-                            />
 
-                            {/* Navigation Arrows (Mini) */}
-                            {productImages.length > 1 && (
-                                <>
-                                    <button onClick={prevImage} className="absolute left-0 top-1/2 -translate-y-1/2 bg-black/10 hover:bg-black/20 p-0.5 rounded-r opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <ChevronLeft size={16} className="text-white" />
-                                    </button>
-                                    <button onClick={nextImage} className="absolute right-0 top-1/2 -translate-y-1/2 bg-black/10 hover:bg-black/20 p-0.5 rounded-l opacity-0 group-hover:opacity-100 transition-opacity">
-                                        <ChevronRight size={16} className="text-white" />
-                                    </button>
-                                </>
-                            )}
-
-                            {/* Dots Indicator */}
-                            <div className="absolute bottom-1 left-0 right-0 flex justify-center gap-1">
-                                {productImages.map((_, idx) => (
-                                    <div
-                                        key={idx}
-                                        className={`w-1.5 h-1.5 rounded-full shadow-sm transition-colors ${idx === currentImageIndex ? 'bg-black' : 'bg-white/80'}`}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-
-                        <div className="flex-1 flex flex-col justify-center">
-                            <h3 className="font-semibold text-gray-900 mb-1">Dovety - Electric Spin Scrubber</h3>
-
-                            {/* Stars & Sold Count */}
-                            <div className="flex items-center gap-2 mb-2">
-                                <div className="flex text-black">
-                                    {[...Array(5)].map((_, i) => (
-                                        <Star key={i} size={12} fill="currentColor" strokeWidth={0} />
-                                    ))}
-                                </div>
-                                <span className="bg-[#FFF0E0] text-[#FF6B00] text-[10px] font-bold px-1.5 py-0.5 rounded">
-                                    82.5K+ sold
-                                </span>
-                            </div>
-
-
-                            <div className="flex items-center gap-2">
-                                <span className="font-bold text-gray-900">$24.99</span>
-                                <span className="text-sm text-gray-400 line-through">$49.99</span>
-                                <span className="text-xs font-bold text-green-600 bg-green-100 px-1.5 py-0.5 rounded ml-auto">
-                                    -50%
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Merchant Info & Policies (Moved Inside) */}
-                    <div className="flex flex-col items-center gap-3 px-4 pb-4">
-                        <div className="flex flex-col items-center gap-1">
-                            <div className="flex items-center gap-2">
-                                <span className="text-gray-500 text-xs text-opacity-80">Sold by:</span>
-                                <img src="/assets/dovety_logo.png" alt="Dovety" className="h-8 object-contain opacity-80" />
-                            </div>
-
-                            {/* Verified Badge */}
-                            <div className="flex items-center gap-1.5 bg-black/5 px-2 py-1 rounded-md">
+                    {/* Merchant Info & Policies Container (New Layout) */}
+                    <div className="flex flex-col">
+                        {/* Verified Merchant Badge (Top) */}
+                        <div className="px-4 pt-4 pb-0">
+                            <div className="flex items-center gap-1.5 bg-black/5 px-2 py-1 rounded-md w-fit">
                                 <div className="w-4 h-4 rounded-full bg-black flex items-center justify-center">
                                     <img src="/assets/zarli_logo_white_z.png" alt="Zarli" className="w-2.5 h-2.5 object-contain" />
                                 </div>
@@ -166,13 +100,84 @@ const CheckoutPage = () => {
                             </div>
                         </div>
 
-                        <div className="flex gap-4 text-xs text-gray-500 underline underline-offset-2">
-                            <button onClick={() => setActivePolicy('shipping')}>
-                                Shipping Policy
-                            </button>
-                            <button onClick={() => setActivePolicy('refund')}>
-                                Refund Policy
-                            </button>
+                        <div className="p-4 flex gap-4">
+                            {/* Image Carousel */}
+                            <div
+                                className="w-32 h-32 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 relative group touch-pan-y border border-gray-200"
+                                onTouchStart={onTouchStart}
+                                onTouchMove={onTouchMove}
+                                onTouchEnd={onTouchEnd}
+                            >
+                                <img
+                                    src={productImages[currentImageIndex]}
+                                    alt={`Spin Scrubber view ${currentImageIndex + 1}`}
+                                    className="w-full h-full object-contain mix-blend-multiply transition-opacity duration-300"
+                                />
+
+                                {/* Navigation Arrows (Mini) */}
+                                {productImages.length > 1 && (
+                                    <>
+                                        <button onClick={prevImage} className="absolute left-0 top-1/2 -translate-y-1/2 bg-black/10 hover:bg-black/20 p-0.5 rounded-r opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <ChevronLeft size={16} className="text-white" />
+                                        </button>
+                                        <button onClick={nextImage} className="absolute right-0 top-1/2 -translate-y-1/2 bg-black/10 hover:bg-black/20 p-0.5 rounded-l opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <ChevronRight size={16} className="text-white" />
+                                        </button>
+                                    </>
+                                )}
+
+                                {/* Dots Indicator */}
+                                <div className="absolute bottom-1 left-0 right-0 flex justify-center gap-1">
+                                    {productImages.map((_, idx) => (
+                                        <div
+                                            key={idx}
+                                            className={`w-1.5 h-1.5 rounded-full shadow-sm transition-colors ${idx === currentImageIndex ? 'bg-black' : 'bg-white/80'}`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="flex-1 flex flex-col justify-center">
+                                {/* Title & Sold By */}
+                                <div className="mb-1">
+                                    <h3 className="font-semibold text-gray-900 leading-tight">Dovety - Electric Spin Scrubber</h3>
+                                    <div className="flex items-center gap-1 mt-0.5">
+                                        <span className="text-gray-500 text-[10px]">Sold by:</span>
+                                        <img src="/assets/dovety_logo.png" alt="Dovety" className="h-4 object-contain opacity-80" />
+                                    </div>
+                                </div>
+
+                                {/* Stars & Sold Count */}
+                                <div className="flex items-center gap-2 mb-2">
+                                    <div className="flex text-black">
+                                        {[...Array(5)].map((_, i) => (
+                                            <Star key={i} size={12} fill="currentColor" strokeWidth={0} />
+                                        ))}
+                                    </div>
+                                    <span className="bg-[#FFF0E0] text-[#FF6B00] text-[10px] font-bold px-1.5 py-0.5 rounded">
+                                        82.5K+ sold
+                                    </span>
+                                </div>
+
+
+                                <div className="flex items-center gap-2">
+                                    <span className="font-bold text-gray-900">$24.99</span>
+                                    <span className="text-sm text-gray-400 line-through">$49.99</span>
+                                    <span className="text-xs font-bold text-green-600 bg-green-100 px-1.5 py-0.5 rounded ml-auto">
+                                        -50%
+                                    </span>
+                                </div>
+
+                                {/* Policy Buttons */}
+                                <div className="flex gap-3 text-[10px] text-gray-400 mt-3">
+                                    <button onClick={() => setActivePolicy('shipping')} className="underline hover:text-gray-600">
+                                        Shipping Policy
+                                    </button>
+                                    <button onClick={() => setActivePolicy('refund')} className="underline hover:text-gray-600">
+                                        Refund Policy
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -239,28 +244,36 @@ const CheckoutPage = () => {
             </div>
 
             {/* Policy Modal (Webview/Local Content) */}
-            {activePolicy && (
-                <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-                    <div className="bg-white w-full max-w-lg h-[80vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl animate-in slide-in-from-bottom duration-300">
-                        <div className="p-4 border-b flex justify-between items-center bg-gray-50">
-                            <h3 className="font-bold text-gray-800 text-lg">{policies[activePolicy].title}</h3>
-                            <button
-                                onClick={() => setActivePolicy(null)}
-                                className="bg-gray-200 hover:bg-gray-300 text-gray-600 rounded-full w-8 h-8 flex items-center justify-center font-bold"
-                            >
-                                ✕
-                            </button>
-                        </div>
-                        <div className="flex-1 bg-white p-6 overflow-y-auto">
-                            {/* Render local content securely */}
-                            <div
-                                className="prose prose-sm max-w-none"
-                                dangerouslySetInnerHTML={{ __html: policies[activePolicy].content }}
-                            />
-                        </div>
+            <AnimatePresence>
+                {activePolicy && (
+                    <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+                        <motion.div
+                            initial={{ y: "100%" }}
+                            animate={{ y: 0 }}
+                            exit={{ y: "100%" }}
+                            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                            className="bg-white w-full max-w-lg h-[80vh] rounded-t-2xl sm:rounded-2xl flex flex-col overflow-hidden shadow-2xl"
+                        >
+                            <div className="p-4 border-b flex justify-between items-center bg-gray-50">
+                                <h3 className="font-bold text-gray-800 text-lg">{policies[activePolicy].title}</h3>
+                                <button
+                                    onClick={() => setActivePolicy(null)}
+                                    className="bg-gray-200 hover:bg-gray-300 text-gray-600 rounded-full w-8 h-8 flex items-center justify-center font-bold"
+                                >
+                                    ✕
+                                </button>
+                            </div>
+                            <div className="flex-1 bg-white p-6 overflow-y-auto">
+                                {/* Render local content securely */}
+                                <div
+                                    className="prose prose-sm max-w-none"
+                                    dangerouslySetInnerHTML={{ __html: policies[activePolicy].content }}
+                                />
+                            </div>
+                        </motion.div>
                     </div>
-                </div>
-            )}
+                )}
+            </AnimatePresence>
         </div>
     );
 };

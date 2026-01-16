@@ -7,6 +7,7 @@ const MysteryGame = ({ onWin }) => {
     useEffect(() => { console.log("MysteryGame MOUNTED at", new Date().toISOString()); }, []);
     const [timeLeft, setTimeLeft] = useState(10);
     const [gameActive, setGameActive] = useState(true);
+    const [isPaused, setIsPaused] = useState(false);
     const [revealedCardId, setRevealedCardId] = useState(null);
     const [showHint, setShowHint] = useState(true);
     const [showWinOverlay, setShowWinOverlay] = useState(false);
@@ -16,7 +17,7 @@ const MysteryGame = ({ onWin }) => {
 
     // Timer
     useEffect(() => {
-        if (!gameActive || timeLeft <= 0) return;
+        if (!gameActive || timeLeft <= 0 || isPaused) return;
 
         const timer = setInterval(() => {
             setTimeLeft((prev) => {
@@ -29,7 +30,7 @@ const MysteryGame = ({ onWin }) => {
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [gameActive, timeLeft]);
+    }, [gameActive, timeLeft, isPaused]);
 
     const handleTimeout = () => {
         // Auto select random card
@@ -42,6 +43,12 @@ const MysteryGame = ({ onWin }) => {
 
     const handleWin = () => {
         setGameActive(false);
+
+        // Success Haptics (Addictive pattern: short-short-long)
+        if (navigator.vibrate) {
+            navigator.vibrate([80, 50, 80, 50, 250]);
+        }
+
         // Start animation
         setShowWinOverlay(true);
         setTimeout(() => {
@@ -49,8 +56,14 @@ const MysteryGame = ({ onWin }) => {
         }, 2000); // 2s expansion animation
     };
 
+    const handleInteraction = (interacting) => {
+        if (!gameActive) return;
+        setIsPaused(interacting);
+        if (interacting && showHint) setShowHint(false);
+    };
+
     const onCardInteract = () => {
-        if (showHint) setShowHint(false);
+        // Legacy handled by handleInteraction now
     };
 
     return (
@@ -71,13 +84,14 @@ const MysteryGame = ({ onWin }) => {
             {/* Grid */}
             <div className="grid grid-cols-2 gap-4 w-full max-w-[320px] aspect-square">
                 {cards.map((id, index) => (
-                    <div key={id} className="relative w-full h-full" onTouchStart={onCardInteract} onMouseDown={onCardInteract}>
+                    <div key={id} className="relative w-full h-full">
                         <ScratchCard
                             width={300} // Internal canvas resolution
                             height={300}
                             coverColor="#E5E7EB"
                             isAutoRevealing={revealedCardId === id}
                             onReveal={() => handleWin(id)}
+                            onInteract={handleInteraction}
                         />
 
                         {/* Finger Hint on first card */}
