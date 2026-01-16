@@ -38,20 +38,6 @@ const ScratchCard = ({
     }, [width, height, coverColor]);
 
 
-    // Audio refs
-    const winAudio = useRef(new Audio('/assets/win.mp3'));
-
-    const playSound = (type) => {
-        try {
-            if (type === 'win') {
-                winAudio.current.volume = 1.0;
-                winAudio.current.play().catch(() => { });
-            }
-        } catch (err) {
-            console.warn("Audio playback failed:", err);
-        }
-    };
-
     // Handle Auto Reveal
     useEffect(() => {
         if (isAutoRevealing && !isRevealed) {
@@ -62,7 +48,6 @@ const ScratchCard = ({
                 setTimeout(() => {
                     setIsRevealed(true);
                     onReveal && onReveal();
-                    playSound('win');
                 }, 1000);
             }
         }
@@ -108,7 +93,6 @@ const ScratchCard = ({
             canvas.style.opacity = '0';
             onReveal && onReveal();
 
-            playSound('win');
             // Haptic feedback for win
             if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
         }
