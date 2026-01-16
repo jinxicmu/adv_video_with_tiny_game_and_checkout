@@ -54,9 +54,9 @@ const CheckoutPage = () => {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col relative font-sans">
+        <div className="h-full bg-gray-50 flex flex-col relative font-sans overflow-y-auto overscroll-none touch-pan-y">
             {/* Minimal Header */}
-            <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+            <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-50 shrink-0">
                 <h1 className="text-lg font-bold text-gray-900">Checkout</h1>
                 <div className="flex items-center gap-1 text-green-600 bg-green-50 px-2 py-1 rounded-full">
                     <ShieldCheck size={14} />
