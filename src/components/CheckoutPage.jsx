@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ShieldCheck, Check, Lock, Star, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -16,12 +16,28 @@ const productImages = [
     scrubber3
 ];
 
-const CheckoutPage = () => {
+const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady }) => {
     const [activePolicy, setActivePolicy] = React.useState(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [quantity, setQuantity] = useState(1);
+    const savingsRef = useRef(null);
     const touchStartX = useRef(null);
     const touchEndX = useRef(null);
+
+    // Send savings position to parent when component mounts
+    useEffect(() => {
+        // Small delay to ensure DOM is fully rendered
+        const timer = setTimeout(() => {
+            if (savingsRef.current && onSavingsPositionReady) {
+                const rect = savingsRef.current.getBoundingClientRect();
+                onSavingsPositionReady({
+                    x: rect.left + rect.width / 2,
+                    y: rect.top + rect.height / 2
+                });
+            }
+        }, 100);
+        return () => clearTimeout(timer);
+    }, [onSavingsPositionReady]);
 
     const basePrice = 24.99;
     const originalPrice = 49.99;
@@ -209,7 +225,7 @@ const CheckoutPage = () => {
                             <span>Subtotal</span>
                             <span>${(originalPrice * quantity).toFixed(2)}</span>
                         </div>
-                        <div className="flex justify-between mb-1 text-green-600 font-medium">
+                        <div ref={savingsRef} className="flex justify-between mb-1 text-green-600 font-medium">
                             <span>Savings</span>
                             <span>-${((originalPrice - basePrice) * quantity).toFixed(2)}</span>
                         </div>
@@ -218,10 +234,17 @@ const CheckoutPage = () => {
                             <span className="text-green-600 font-medium">Free</span>
                         </div>
                         <div className="border-t border-gray-200 my-2"></div>
-                        <div className="flex justify-between items-center text-gray-900">
+                        <motion.div
+                            className="flex justify-between items-center text-gray-900"
+                            animate={triggerDiscountAnim ? {
+                                scale: [1, 1.3, 1],
+                                color: ["#111827", "#16a34a", "#111827"] // Black -> Green -> Black
+                            } : {}}
+                            transition={{ duration: 0.6, ease: "easeInOut" }}
+                        >
                             <span className="font-medium">Total</span>
                             <span className="font-black text-xl">${(basePrice * quantity).toFixed(2)}</span>
-                        </div>
+                        </motion.div>
                     </div>
                 </div>
 

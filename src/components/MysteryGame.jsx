@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ScratchCard from './ScratchCard';
+import CouponCard from './CouponCard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Hand } from 'lucide-react'; // For finger hint
 import winSound from '../assets/win.mp3';
@@ -134,12 +135,8 @@ const MysteryGame = ({ onWin }) => {
                             initial={{ scale: 0.2, y: 100, rotate: -10 }}
                             animate={{ scale: 1.2, y: 0, rotate: 0 }}
                             transition={{ duration: 1.5, type: "spring", bounce: 0.5 }}
-                            className="w-80 h-80 rounded-2xl bg-gradient-to-br from-yellow-200 to-yellow-500 shadow-[0_0_50px_rgba(255,215,0,0.6)] flex flex-col items-center justify-center border-4 border-white p-4"
                         >
-                            <span className="text-6xl font-black text-red-600 drop-shadow-md mb-2">50%</span>
-                            <span className="text-4xl font-black text-red-600 drop-shadow-md mb-4">OFF</span>
-                            <span className="text-lg font-bold text-gray-900 uppercase tracking-widest bg-white/30 px-4 py-1 rounded-full">Spin Scrubber</span>
-
+                            <CouponCard />
                         </motion.div>
                     </motion.div>
                 )}
