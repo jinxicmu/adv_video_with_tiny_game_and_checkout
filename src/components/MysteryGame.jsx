@@ -1,22 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import ScratchCard from './ScratchCard';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Hand } from 'lucide-react'; // For finger hint
+import winSound from '../assets/win.mp3';
+import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const MysteryGame = ({ onWin }) => {
     useEffect(() => { console.log("MysteryGame MOUNTED at", new Date().toISOString()); }, []);
     const [timeLeft, setTimeLeft] = useState(10);
     const [gameActive, setGameActive] = useState(true);
+    const [isPaused, setIsPaused] = useState(false);
     const [revealedCardId, setRevealedCardId] = useState(null);
     const [showHint, setShowHint] = useState(true);
     const [showWinOverlay, setShowWinOverlay] = useState(false);
+
+    // Audio Refs using imported asset (inlined)
+    const winAudioRef = useRef(new Audio(winSound));
 
     // Cards state
     const cards = [1, 2, 3, 4];
 
     // Timer
     useEffect(() => {
-        if (!gameActive || timeLeft <= 0) return;
+        if (!gameActive || timeLeft <= 0 || isPaused) return;
 
         const timer = setInterval(() => {
             setTimeLeft((prev) => {
@@ -29,7 +35,7 @@ const MysteryGame = ({ onWin }) => {
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [gameActive, timeLeft]);
+    }, [gameActive, timeLeft, isPaused]);
 
     const handleTimeout = () => {
         // Auto select random card
@@ -42,6 +48,13 @@ const MysteryGame = ({ onWin }) => {
 
     const handleWin = () => {
         setGameActive(false);
+
+        // Success Haptics (Addictive pattern: short-short-long)
+        triggerHaptic(HAPTIC_PATTERNS.WIN_PULSE);
+
+        // Play Win Sound
+        winAudioRef.current.play().catch(e => console.log("Win sound failed:", e));
+
         // Start animation
         setShowWinOverlay(true);
         setTimeout(() => {
@@ -49,8 +62,14 @@ const MysteryGame = ({ onWin }) => {
         }, 2000); // 2s expansion animation
     };
 
+    const handleInteraction = (interacting) => {
+        if (!gameActive) return;
+        setIsPaused(interacting);
+        if (interacting && showHint) setShowHint(false);
+    };
+
     const onCardInteract = () => {
-        if (showHint) setShowHint(false);
+        // Legacy handled by handleInteraction now
     };
 
     return (
@@ -58,7 +77,7 @@ const MysteryGame = ({ onWin }) => {
             {/* Header / Timer */}
             <div className="absolute top-8 w-full px-6 flex justify-between items-center z-20">
                 <h2 className="text-white text-xl font-bold">Scratch & Win!</h2>
-                <div className={`text-3xl font-mono font-bold ${timeLeft <= 3 ? 'text-red-500 animate-pulse' : 'text-yellow-400'}`}>
+                <div className={`text - 3xl font - mono font - bold ${timeLeft <= 3 ? 'text-red-500 animate-pulse' : 'text-yellow-400'} `}>
                     00:{timeLeft.toString().padStart(2, '0')}
                 </div>
             </div>
@@ -71,13 +90,14 @@ const MysteryGame = ({ onWin }) => {
             {/* Grid */}
             <div className="grid grid-cols-2 gap-4 w-full max-w-[320px] aspect-square">
                 {cards.map((id, index) => (
-                    <div key={id} className="relative w-full h-full" onTouchStart={onCardInteract} onMouseDown={onCardInteract}>
+                    <div key={id} className="relative w-full h-full">
                         <ScratchCard
                             width={300} // Internal canvas resolution
                             height={300}
                             coverColor="#E5E7EB"
                             isAutoRevealing={revealedCardId === id}
                             onReveal={() => handleWin(id)}
+                            onInteract={handleInteraction}
                         />
 
                         {/* Finger Hint on first card */}

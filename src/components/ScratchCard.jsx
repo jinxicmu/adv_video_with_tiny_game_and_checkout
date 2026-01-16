@@ -1,10 +1,13 @@
 import React, { useRef, useEffect, useState } from 'react';
+import lotteryCover from '../assets/lottery_cover.png';
+import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const ScratchCard = ({
     width,
     height,
     coverColor = "#CCCCCC",
     onReveal,
+    onInteract,
     isAutoRevealing = false
 }) => {
     const canvasRef = useRef(null);
@@ -12,6 +15,7 @@ const ScratchCard = ({
     const [isRevealed, setIsRevealed] = useState(false);
     const isDrawing = useRef(false);
     const lastPoint = useRef(null);
+    const lastHapticTime = useRef(0);
 
     // Initialize Canvas with Lottery Cover Image
     useEffect(() => {
@@ -22,7 +26,7 @@ const ScratchCard = ({
 
         // Load Lottery Ticket Cover
         const image = new Image();
-        image.src = "/assets/lottery_cover.png";
+        image.src = lotteryCover;
         image.onload = () => {
             // Draw image to cover the canvas
             ctx.drawImage(image, 0, 0, width, height);
@@ -35,20 +39,6 @@ const ScratchCard = ({
     }, [width, height, coverColor]);
 
 
-    // Audio refs
-    const winAudio = useRef(new Audio('/assets/win.mp3'));
-
-    const playSound = (type) => {
-        try {
-            if (type === 'win') {
-                winAudio.current.volume = 1.0;
-                winAudio.current.play().catch(() => { });
-            }
-        } catch (err) {
-            console.warn("Audio playback failed:", err);
-        }
-    };
-
     // Handle Auto Reveal
     useEffect(() => {
         if (isAutoRevealing && !isRevealed) {
@@ -59,7 +49,6 @@ const ScratchCard = ({
                 setTimeout(() => {
                     setIsRevealed(true);
                     onReveal && onReveal();
-                    playSound('win');
                 }, 1000);
             }
         }
@@ -105,7 +94,6 @@ const ScratchCard = ({
             canvas.style.opacity = '0';
             onReveal && onReveal();
 
-            playSound('win');
             // Haptic feedback for win
             if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
         }
@@ -116,9 +104,13 @@ const ScratchCard = ({
         isDrawing.current = true;
         lastPoint.current = getBrushPos(e);
 
+        onInteract && onInteract(true);
+
         // Haptic feedback on start scratch
         if (navigator.vibrate) navigator.vibrate(20);
     };
+
+
 
     const handleMouseMove = (e) => {
         if (!isDrawing.current || isRevealed || isAutoRevealing) return;
@@ -138,11 +130,19 @@ const ScratchCard = ({
         ctx.stroke();
 
         lastPoint.current = currentPoint;
+
+        // Continuous Haptic Feedback
+        const now = Date.now();
+        if (navigator.vibrate && now - lastHapticTime.current > 40) { // Throttle to ~25fps equivalent for haptics
+            navigator.vibrate(5); // Very short, sharp tick
+            lastHapticTime.current = now;
+        }
     };
 
     const handleMouseUp = () => {
         if (!isDrawing.current) return;
         isDrawing.current = false;
+        onInteract && onInteract(false);
         checkRevealProgress();
     };
 

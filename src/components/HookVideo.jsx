@@ -1,33 +1,62 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { Play, Volume2, VolumeX } from 'lucide-react';
+import hookVideo from '../assets/hook.mp4';
 
 const HookVideo = ({ onComplete }) => {
     const videoRef = useRef(null);
-    const [isMuted, setIsMuted] = useState(true);
+    const [isMuted, setIsMuted] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
 
     useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.play().then(() => {
+        const attemptPlay = async () => {
+            if (!videoRef.current) return;
+
+            try {
+                // Try playing unmuted first
+                await videoRef.current.play();
                 setIsPlaying(true);
-            }).catch(err => {
-                console.log("Auto-play failed:", err);
-            });
-        }
+            } catch (err) {
+                console.log("Unmuted autoplay failed, falling back to muted:", err);
+                // Fallback: Mute and try again
+                if (videoRef.current) {
+                    videoRef.current.muted = true;
+                    setIsMuted(true);
+                    try {
+                        await videoRef.current.play();
+                        setIsPlaying(true);
+                    } catch (retryErr) {
+                        console.error("Autoplay completely failed:", retryErr);
+                    }
+                }
+            }
+        };
+
+        attemptPlay();
     }, []);
 
-    const toggleMute = () => {
+    const handleMuteToggle = (e) => {
+        e.stopPropagation();
         if (videoRef.current) {
             videoRef.current.muted = !videoRef.current.muted;
             setIsMuted(videoRef.current.muted);
         }
     };
 
+    const handleVideoClick = () => {
+        if (videoRef.current && isMuted) {
+            videoRef.current.muted = false;
+            setIsMuted(false);
+        }
+    };
+
     return (
-        <div className="relative w-full h-full bg-black overflow-hidden flex items-center justify-center">
+        <div
+            className="relative w-full h-full bg-black overflow-hidden flex items-center justify-center cursor-pointer"
+            onClick={handleVideoClick}
+        >
             <video
                 ref={videoRef}
-                src="/assets/hook.mp4"
+                src={hookVideo}
                 className="w-full h-full object-cover"
                 playsInline
                 muted={isMuted}
@@ -36,8 +65,8 @@ const HookVideo = ({ onComplete }) => {
 
             {/* Top Left Mute Toggle */}
             <div
-                className="absolute top-6 left-6 z-30 bg-black/40 p-2 rounded-full text-white cursor-pointer backdrop-blur-sm"
-                onClick={toggleMute}
+                className="absolute top-6 left-6 z-30 bg-black/40 p-2 rounded-full text-white cursor-pointer backdrop-blur-sm hover:scale-105 active:scale-95 transition-transform"
+                onClick={handleMuteToggle}
             >
                 {isMuted ? <VolumeX size={24} /> : <Volume2 size={24} />}
             </div>

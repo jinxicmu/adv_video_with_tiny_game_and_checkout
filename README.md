@@ -2,6 +2,31 @@
 
 An interactive "Mystery Scratch-Off" mobile web experience designed to drive conversions for the Dovety Electric Spin Scrubber. Users are engaged through a hook video, play a scratch-off game to "win" a discount, and are seamlessly transitioned to a high-converting checkout page.
 
+## Native SDK Integration
+To enable native haptics on iOS, the hosting SDK must inject a Script Message Handler named `hapticFeedback`.
+
+**Swift Implementation (WKWebView):**
+```swift
+// In your WebView Configuration
+let contentController = WKUserContentController()
+contentController.add(self, name: "hapticFeedback")
+configuration.userContentController = contentController
+
+// Handle the message
+func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+    if message.name == "hapticFeedback", let body = message.body as? [String: Any] {
+        // Trigger UIImpactFeedbackGenerator based on body['style']
+        let style: UIImpactFeedbackGenerator.FeedbackStyle = (body["style"] as? String == "heavy") ? .heavy : .medium
+        let generator = UIImpactFeedbackGenerator(style: style)
+        generator.impactOccurred()
+    }
+}
+```
+
+### Known Limitations
+- **iOS Haptics**: The `navigator.vibrate` API is blocking on iOS Safari by Apple. Haptic feedback will only function on Android devices or compatible desktop browsers.
+- **Audio Autoplay**: Browsers may block audio until the user interacts with the page (tap/click). The app handles this with "Tap to Unmute" overlays.
+
 ## Features
 
 - **Hook Video Intro**: Auto-playing vertical video entry point to grab attention.
@@ -38,18 +63,20 @@ cd game_mystery_scratch_off
 npm install
 ```
 
-### Running Locally
+### Running Locally (Watch Mode)
 
 ```bash
-# Start development server
+# Start development server & Auto-Build
 npm run dev
 ```
-Access the app at `http://localhost:5173`.
+- Access the app at `http://localhost:5173`
+- The `dist/index.html` single-file build will be **automatically regenerated** on every file save.
 
 ### Building for Production
 
 ```bash
-# Create production build
+# Create optimized production build
 npm run build
 ```
-The output will be in the `dist/` folder, ready for deployment.
+The output will be a **Single-File HTML** at `dist/index.html`. 
+This file contains all code, assets, audio, and video inlined (base64) and can be deployed anywhere (ad servers, iframes, etc).
