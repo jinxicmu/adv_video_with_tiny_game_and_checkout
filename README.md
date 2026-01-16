@@ -1,16 +1,55 @@
-# React + Vite
+# Dovety - Electric Spin Scrubber Discount Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive "Mystery Scratch-Off" mobile web experience designed to drive conversions for the Dovety Electric Spin Scrubber. Users are engaged through a hook video, play a scratch-off game to "win" a discount, and are seamlessly transitioned to a high-converting checkout page.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Hook Video Intro**: Auto-playing vertical video entry point to grab attention.
+- **Interactive Scratch Card**: Realistic "lottery ticket" scratch-off effect using HTML5 Canvas.
+- **Gamified Rewards**: 10-second urgency timer and guaranteed "50% OFF" win.
+- **Premium Checkout**:
+  - Interactive product image carousel (swipe/slide).
+  - Integrated trust signals, social proof, and Apple Pay UI.
+  - Local policy modal viewer (bypassing external iframe restrictions).
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React + Vite
+- **Styling**: Tailwind CSS v4
+- **Animation**: Framer Motion
+- **Icons**: Lucide React
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+- Node.js (v18+)
+- npm
+
+### Installation
+
+```bash
+# Clone the repository
+git clone git@github.com:zarli-ai/game_mystery_scratch_off.git
+
+# Navigate to directory
+cd game_mystery_scratch_off
+
+# Install dependencies
+npm install
+```
+
+### Running Locally
+
+```bash
+# Start development server
+npm run dev
+```
+Access the app at `http://localhost:5173`.
+
+### Building for Production
+
+```bash
+# Create production build
+npm run build
+```
+The output will be in the `dist/` folder, ready for deployment.
