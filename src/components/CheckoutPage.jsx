@@ -195,7 +195,7 @@ const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady, wonPrize })
 
                                 <div className="flex flex-col gap-2 shrink-0">
                                     <div className="flex items-baseline gap-2">
-                                        <span className="font-black text-gray-900 text-2xl tracking-tight">${basePrice}</span>
+                                        <span className="font-black text-gray-900 text-2xl tracking-tight">${basePrice.toFixed(2)}</span>
                                         <span className="text-xs text-gray-400 line-through font-medium">${originalPrice}</span>
                                     </div>
 

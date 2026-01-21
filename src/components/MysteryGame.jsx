@@ -150,6 +150,7 @@ const MysteryGame = ({ onWin }) => {
                             height={300}
                             coverColor="#E5E7EB"
                             isAutoRevealing={revealedCardId === id}
+                            prizeLabel={getPrizeForCard(id).label}
                             onReveal={() => handleWin(id)}
                             onInteract={handleInteraction}
                         />
