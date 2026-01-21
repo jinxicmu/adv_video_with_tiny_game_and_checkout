@@ -26,6 +26,7 @@ echo "--------------------------------------------------"
 echo "🏗️  Building Interactive Ad Store..."
 cd "$STORE_DIR"
 npm install
+npm audit fix
 npm run build
 
 # 2. Build Game Mystery Scratch Off
@@ -42,7 +43,8 @@ STORE_DEST="$GAME_DIR/dist/interactive_ad_store"
 # Ensure clean destination
 rm -rf "$STORE_DEST"
 mkdir -p "$STORE_DEST"
-cp -R "$STORE_DIR/dist/"* "$STORE_DEST/"
+# Copy contents of store dist to game dist/interactive_ad_store
+cp -R "$STORE_DIR/dist/." "$STORE_DEST/"
 echo "   Copied store assets to $STORE_DEST"
 
 # 4. Zip the Result
