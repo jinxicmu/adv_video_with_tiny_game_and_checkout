@@ -133,14 +133,21 @@ const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady, wonPrize })
                     {/* Merchant Info & Policies Container - Flex 1 to take available space */}
                     <div className="flex flex-col min-h-0 overflow-hidden">
                         {/* Verified Merchant Badge (Top) */}
-                        <div className="px-4 pt-3 shrink-0">
-                            <div className="flex items-center gap-1.5 bg-blue-50/50 px-2 py-1 rounded-full w-fit border border-blue-100">
+                        <div className="px-4 pt-3 shrink-0 relative z-10">
+                            <button
+                                type="button"
+                                className="flex items-center gap-1.5 bg-blue-50/50 px-2 py-1 rounded-full w-fit border border-blue-100 cursor-pointer active:scale-95 transition-transform hover:bg-blue-50"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setShowVerifiedModal(true);
+                                }}
+                            >
                                 <div className="w-4 h-4 rounded-full bg-black flex items-center justify-center shadow-sm">
                                     <img src={zarliLogo} alt="Zarli" className="w-2.5 h-2.5 object-contain" />
                                 </div>
                                 <span className="text-[10px] font-bold text-gray-800">Verified Merchant</span>
                                 <ShieldCheck size={10} className="text-blue-600 fill-blue-600/10" />
-                            </div>
+                            </button>
                         </div>
 
                         <div className="p-4 flex gap-4 min-h-0 items-center">
