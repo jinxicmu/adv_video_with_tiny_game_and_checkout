@@ -33,12 +33,25 @@ function App() {
   const [navState, setNavState] = useState('hidden');
 
   // 1. Timer: Show "Visit Website" after 30s
+  // 1. Timer: Show "Visit Website" after 30s (Pause aware)
+  const [isPaused, setIsPaused] = useState(false);
+  const [timeElapsed, setTimeElapsed] = useState(0);
+
   React.useEffect(() => {
-    const timer = setTimeout(() => {
-      setNavState(prev => prev === 'hidden' ? 'visit' : prev);
-    }, 30000);
-    return () => clearTimeout(timer);
-  }, []);
+    // Basic interval to increment time if not paused
+    const interval = setInterval(() => {
+      if (!isPaused && navState === 'hidden') {
+        setTimeElapsed(prev => {
+          if (prev >= 30) {
+            setNavState('visit');
+            return prev;
+          }
+          return prev + 1;
+        });
+      }
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [isPaused, navState]);
 
   // 2. MRAID / Zarli Bridge Setup
   React.useEffect(() => {
@@ -51,16 +64,22 @@ function App() {
 
     const handleViewableChange = (event) => {
       console.log("App: Viewable Change Detected", event);
+      const isViewable = event.detail?.isViewable;
+
+      // Update Paused State
+      if (typeof isViewable === 'boolean') {
+        setIsPaused(!isViewable);
+      }
+
       // If we were in 'visit' state (user clicked) and returned, move to 'continue'
-      // Actually, we can just force 'continue' if we detect a return logic, 
-      // but typically we want to do this only after they clicked visit.
-      // For simplicity, if the viewable change happens, we assume they went to the site and came back.
-      setNavState(prev => prev === 'visit' ? 'continue' : prev);
+      if (isViewable && navState === 'visit') {
+        setNavState('continue');
+      }
     };
 
     window.addEventListener('zarli_viewableChange', handleViewableChange);
     return () => window.removeEventListener('zarli_viewableChange', handleViewableChange);
-  }, []);
+  }, [navState]);
 
   const handleVisitWebsite = () => {
     // Call SDK to open URL
