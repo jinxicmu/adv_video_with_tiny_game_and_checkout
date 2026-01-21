@@ -16,7 +16,10 @@ function App() {
     setPhase('GAME');
   };
 
-  const handleGameComplete = () => {
+  const [wonPrize, setWonPrize] = useState(null);
+
+  const handleGameComplete = (prize) => {
+    setWonPrize(prize);
     setShowFlyingCoupon(true);
     // Higher delay so the coupon stays in the middle for a bit before the flight begins
     setTimeout(() => {
@@ -177,6 +180,7 @@ function App() {
             <CheckoutPage
               triggerDiscountAnim={triggerDiscountAnim}
               onSavingsPositionReady={setSavingsPosition}
+              wonPrize={wonPrize}
             />
           </motion.div>
         )}
@@ -187,6 +191,7 @@ function App() {
         <FlyingCoupon
           onComplete={handleCouponComplete}
           targetPosition={savingsPosition}
+          discountLabel={wonPrize?.label}
         />
       )}
     </div>

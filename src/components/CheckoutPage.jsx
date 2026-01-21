@@ -16,7 +16,7 @@ const productImages = [
     scrubber3
 ];
 
-const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady }) => {
+const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady, wonPrize }) => {
     const [activePolicy, setActivePolicy] = React.useState(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [quantity, setQuantity] = useState(1);
@@ -26,7 +26,7 @@ const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady }) => {
 
     // Send savings position to parent when component mounts
     useEffect(() => {
-        // Small delay to ensure DOM is fully rendered
+        // ... (lines 29-39 unchanged) ...
         const timer = setTimeout(() => {
             if (savingsRef.current && onSavingsPositionReady) {
                 const rect = savingsRef.current.getBoundingClientRect();
@@ -39,8 +39,9 @@ const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady }) => {
         return () => clearTimeout(timer);
     }, [onSavingsPositionReady]);
 
-    const basePrice = 44.99;
     const originalPrice = 89.99;
+    const discountValue = wonPrize?.value || 45.00;
+    const basePrice = Math.max(0, originalPrice - discountValue);
 
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % productImages.length);

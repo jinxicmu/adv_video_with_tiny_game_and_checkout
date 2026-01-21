@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import CouponCard from './CouponCard';
 
-const FlyingCoupon = ({ onComplete, targetPosition }) => {
+const FlyingCoupon = ({ onComplete, targetPosition, discountLabel }) => {
     const totalDuration = 2.5; // Total duration of the entire sequence
 
     useEffect(() => {
@@ -41,7 +41,7 @@ const FlyingCoupon = ({ onComplete, targetPosition }) => {
                     ease: "easeInOut"
                 }}
             >
-                <CouponCard />
+                <CouponCard discountLabel={discountLabel} />
             </motion.div>
         </motion.div>
     );
