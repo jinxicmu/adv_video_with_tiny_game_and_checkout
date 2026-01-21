@@ -39,8 +39,8 @@ const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady }) => {
         return () => clearTimeout(timer);
     }, [onSavingsPositionReady]);
 
-    const basePrice = 24.99;
-    const originalPrice = 49.99;
+    const basePrice = 44.99;
+    const originalPrice = 89.99;
 
     const nextImage = () => {
         setCurrentImageIndex((prev) => (prev + 1) % productImages.length);
