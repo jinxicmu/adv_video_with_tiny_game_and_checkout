@@ -3,10 +3,12 @@ import { motion } from 'framer-motion';
 import CouponCard from './CouponCard';
 
 const FlyingCoupon = ({ onComplete, targetPosition }) => {
+    const totalDuration = 2.5; // Total duration of the entire sequence
+
     useEffect(() => {
         const timer = setTimeout(() => {
             onComplete && onComplete();
-        }, 1200); // Animation duration + buffer
+        }, (totalDuration + 0.2) * 1000);
         return () => clearTimeout(timer);
     }, [onComplete]);
 
@@ -22,22 +24,21 @@ const FlyingCoupon = ({ onComplete, targetPosition }) => {
             className="fixed inset-0 z-[100] pointer-events-none flex items-center justify-center"
             initial={{ opacity: 1 }}
             animate={{ opacity: 0 }}
-            transition={{ delay: 0.9, duration: 0.3 }} // Fade out at the very end
+            transition={{ delay: totalDuration - 0.3, duration: 0.3 }}
         >
             <motion.div
-                initial={{ scale: 1.2, y: 0, x: 0, rotate: 0 }}
+                initial={{ scale: 0, opacity: 0, y: 0, x: 0, rotate: 0 }}
                 animate={{
-                    scale: 0.2,
-                    y: targetY,
-                    x: targetX,
-                    rotate: 720
+                    scale: [0, 1.2, 1.2, 0.2],
+                    opacity: [0, 1, 1, 0],
+                    y: [0, 0, 0, targetY],
+                    x: [0, 0, 0, targetX],
+                    rotate: [0, 0, 0, 720]
                 }}
                 transition={{
-                    duration: 1.0,
-                    ease: "easeInOut",
-                    type: "spring",
-                    stiffness: 50,
-                    damping: 15
+                    duration: totalDuration,
+                    times: [0, 0.2, 0.6, 1], // 0.5s pop in, 1s stay, 1s fly
+                    ease: "easeInOut"
                 }}
             >
                 <CouponCard />

@@ -79,4 +79,20 @@ npm run dev
 npm run build
 ```
 The output will be a **Single-File HTML** at `dist/index.html`. 
-This file contains all code, assets, audio, and video inlined (base64) and can be deployed anywhere (ad servers, iframes, etc).
+
+### Packaging for Delivery
+
+To package the game along with the interactive ad store into a verifiable ZIP file:
+
+```bash
+# Run the packaging script
+./scripts/package_ad.sh
+```
+
+This will:
+1. Build the `interactive-ad-store`.
+2. Build the `game_mystery_scratch_off`.
+3. Bundle the store inside the game's `dist/interactive_ad_store`.
+4. Create `game_mystery_scratch_off.zip` containing the full distribution.
+
+The output ZIP is located at `game_mystery_scratch_off.zip`.

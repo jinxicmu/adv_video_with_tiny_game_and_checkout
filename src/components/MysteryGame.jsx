@@ -20,6 +20,29 @@ const MysteryGame = ({ onWin }) => {
     // Cards state
     const cards = [1, 2, 3, 4];
 
+    // MRAID / Zarli Bridge Setup
+    useEffect(() => {
+        // 1. Tell SDK we will handle the close button
+        if (window.webkit?.messageHandlers?.zarli) {
+            window.webkit.messageHandlers.zarli.postMessage({
+                useCustomClose: true
+            });
+        }
+
+        // 2. Listen for viewableChange (Return from Safari)
+        const handleViewableChange = (event) => {
+            console.log("Creative: Viewable Change Detected", event);
+            // When we return from Safari, we advance to the "Continue" state
+            setGameState('continue');
+        };
+
+        window.addEventListener('zarli_viewableChange', handleViewableChange);
+        return () => window.removeEventListener('zarli_viewableChange', handleViewableChange);
+    }, []);
+
+    // Interactive State: 'playing' -> 'won' (Visit) -> 'continue' (>>>) -> 'end' (X)
+    const [gameState, setGameState] = useState('playing');
+
     // Timer
     useEffect(() => {
         if (!gameActive || timeLeft <= 0 || isPaused) return;
@@ -48,8 +71,9 @@ const MysteryGame = ({ onWin }) => {
 
     const handleWin = () => {
         setGameActive(false);
+        setGameState('won');
 
-        // Success Haptics (Addictive pattern: short-short-long)
+        // Success Haptics
         triggerHaptic(HAPTIC_PATTERNS.WIN_PULSE);
 
         // Play Win Sound
@@ -57,9 +81,23 @@ const MysteryGame = ({ onWin }) => {
 
         // Start animation
         setShowWinOverlay(true);
-        setTimeout(() => {
+
+        // Notify Parent to proceed to Checkout
+        if (onWin) {
+            // Add a small delay for the win animation to be seen before phase change if desired, 
+            // but the parent has a delay too.
             onWin();
-        }, 2000); // 2s expansion animation
+        }
+    };
+
+    // Removed local navigation logic (handled in App.jsx)
+
+    const handleClose = () => {
+        if (window.webkit?.messageHandlers?.zarli) {
+            window.webkit.messageHandlers.zarli.postMessage("close");
+        } else {
+            console.log("Mock: Closing Ad");
+        }
     };
 
     const handleInteraction = (interacting) => {
@@ -73,10 +111,13 @@ const MysteryGame = ({ onWin }) => {
             {/* Header / Timer */}
             <div className="absolute top-8 w-full px-6 flex justify-between items-center z-20">
                 <h2 className="text-white text-xl font-bold">Scratch & Win!</h2>
-                <div className={`text - 3xl font - mono font - bold ${timeLeft <= 3 ? 'text-red-500 animate-pulse' : 'text-yellow-400'} `}>
+                <div className={`text-3xl font-mono font-bold ${timeLeft <= 3 ? 'text-red-500 animate-pulse' : 'text-yellow-400'}`}>
                     00:{timeLeft.toString().padStart(2, '0')}
                 </div>
             </div>
+
+            {/* Top-Left Overlay Button Container - REMOVED (Moved to App.jsx) */}
+
 
             {/* Instructions */}
             <p className="mb-6 text-white text-2xl font-black text-center drop-shadow-md px-4 uppercase tracking-wider animate-pulse">
@@ -121,7 +162,7 @@ const MysteryGame = ({ onWin }) => {
             <AnimatePresence>
                 {showWinOverlay && (
                     <motion.div
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+                        className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-sm"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
@@ -130,8 +171,24 @@ const MysteryGame = ({ onWin }) => {
                             initial={{ scale: 0.2, y: 100, rotate: -10 }}
                             animate={{ scale: 1.2, y: 0, rotate: 0 }}
                             transition={{ duration: 1.5, type: "spring", bounce: 0.5 }}
+                            className="flex flex-col items-center gap-4"
                         >
                             <CouponCard />
+
+                            {/* Button is now in Top Left, removed from here */}
+
+                            {gameState === 'end' && (
+                                <div className="flex flex-col items-center gap-2">
+                                    <p className="text-white font-bold">Thanks for playing!</p>
+                                    <button
+                                        onClick={handleClose}
+                                        className="w-12 h-12 bg-white/20 backdrop-blur rounded-full flex items-center justify-center text-white font-bold text-xl border border-white/50"
+                                    >
+                                        ✕
+                                    </button>
+                                </div>
+                            )}
+
                         </motion.div>
                     </motion.div>
                 )}
