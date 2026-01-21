@@ -69,9 +69,26 @@ const MysteryGame = ({ onWin }) => {
         }, 1500); // Wait for auto-reveal animation
     };
 
-    const handleWin = () => {
+    // Prize Configuration
+    const PRIZES = [
+        { id: 'p1', label: "$45\nOFF", value: 45.00 }, // Final: $44.99
+        { id: 'p2', label: "$40\nOFF", value: 40.00 }, // Final: $49.99
+        { id: 'p3', label: "$50\nOFF", value: 50.00 }, // Final: $39.99
+        { id: 'p4', label: "$42\nOFF", value: 42.00 }  // Final: $47.99
+    ];
+
+    // Select prize based on card ID (randomized mapping)
+    const getPrizeForCard = (cardId) => {
+        // Simple deterministic mapping for demo or random
+        return PRIZES[(cardId - 1) % PRIZES.length];
+    };
+
+    const handleWin = (cardId) => {
         setGameActive(false);
         setGameState('won');
+
+        const prize = getPrizeForCard(cardId || revealedCardId || 1);
+        setWonPrize(prize);
 
         // Success Haptics
         triggerHaptic(HAPTIC_PATTERNS.WIN_PULSE);
@@ -84,11 +101,11 @@ const MysteryGame = ({ onWin }) => {
 
         // Notify Parent to proceed to Checkout
         if (onWin) {
-            // Add a small delay for the win animation to be seen before phase change if desired, 
-            // but the parent has a delay too.
-            onWin();
+            onWin(prize);
         }
     };
+
+    const [wonPrize, setWonPrize] = useState(PRIZES[0]);
 
     // Removed local navigation logic (handled in App.jsx)
 
@@ -133,6 +150,7 @@ const MysteryGame = ({ onWin }) => {
                             height={300}
                             coverColor="#E5E7EB"
                             isAutoRevealing={revealedCardId === id}
+                            prizeLabel={getPrizeForCard(id).label}
                             onReveal={() => handleWin(id)}
                             onInteract={handleInteraction}
                         />
@@ -173,7 +191,7 @@ const MysteryGame = ({ onWin }) => {
                             transition={{ duration: 1.5, type: "spring", bounce: 0.5 }}
                             className="flex flex-col items-center gap-4"
                         >
-                            <CouponCard />
+                            <CouponCard discountLabel={wonPrize.label} />
 
                             {/* Button is now in Top Left, removed from here */}
 

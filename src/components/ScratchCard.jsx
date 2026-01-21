@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import lotteryCover from '../assets/lottery_cover.png';
+import coverImage from '../assets/lottery_cover.webp';
 import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const ScratchCard = ({
@@ -8,7 +8,8 @@ const ScratchCard = ({
     coverColor = "#CCCCCC",
     onReveal,
     onInteract,
-    isAutoRevealing = false
+    isAutoRevealing = false,
+    prizeLabel = "50% OFF"
 }) => {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
@@ -26,7 +27,7 @@ const ScratchCard = ({
 
         // Load Lottery Ticket Cover
         const image = new Image();
-        image.src = lotteryCover;
+        image.src = coverImage;
         image.onload = () => {
             // Draw image to cover the canvas
             ctx.drawImage(image, 0, 0, width, height);
@@ -185,7 +186,7 @@ const ScratchCard = ({
         >
             {/* Prize Content (Hidden Underneath) */}
             <div className="absolute inset-0 bg-gradient-to-br from-yellow-100 to-yellow-300 flex flex-col items-center justify-center p-2 text-center pointer-events-none select-none">
-                <span className="text-3xl font-bold text-red-600">50% OFF</span>
+                <span className="text-3xl font-bold text-red-600 whitespace-pre-line">{prizeLabel}</span>
                 <span className="text-xs font-semibold text-gray-800">Spin Scrubber</span>
             </div>
 
