@@ -7,7 +7,7 @@ import { policies } from '../data/policies';
 import scrubber1 from '../assets/dovety_spin_scrubber/scrubber1.png';
 import scrubber2 from '../assets/dovety_spin_scrubber/scrubber2.png';
 import scrubber3 from '../assets/dovety_spin_scrubber/scrubber3.png';
-import zarliLogo from '../assets/zarli_logo_white_z.png';
+import zarliLogo from '../assets/zarli_logo_white_z.webp';
 import dovetyLogo from '../assets/dovety_logo.png';
 
 const productImages = [

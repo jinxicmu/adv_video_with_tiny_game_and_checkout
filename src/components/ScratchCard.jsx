@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import lotteryCover from '../assets/lottery_cover.png';
+import coverImage from '../assets/lottery_cover.webp';
 import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
 const ScratchCard = ({
@@ -27,7 +27,7 @@ const ScratchCard = ({
 
         // Load Lottery Ticket Cover
         const image = new Image();
-        image.src = lotteryCover;
+        image.src = coverImage;
         image.onload = () => {
             // Draw image to cover the canvas
             ctx.drawImage(image, 0, 0, width, height);

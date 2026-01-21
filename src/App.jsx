@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import HookVideo from './components/HookVideo';
 import MysteryGame from './components/MysteryGame';
 import CheckoutPage from './components/CheckoutPage';
