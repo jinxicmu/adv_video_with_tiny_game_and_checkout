@@ -18,11 +18,23 @@ const productImages = [
 
 const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady, wonPrize }) => {
     const [activePolicy, setActivePolicy] = React.useState(null);
+    const [showVerifiedModal, setShowVerifiedModal] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [quantity, setQuantity] = useState(1);
     const savingsRef = useRef(null);
     const touchStartX = useRef(null);
     const touchEndX = useRef(null);
+
+    const handleLinkClick = (url) => {
+        if (window.webkit?.messageHandlers?.zarli) {
+            window.webkit.messageHandlers.zarli.postMessage({
+                action: 'openURL',
+                url: url
+            });
+        } else {
+            window.open(url, '_blank');
+        }
+    };
 
     // Send savings position to parent when component mounts
     useEffect(() => {
@@ -310,6 +322,49 @@ const CheckoutPage = ({ triggerDiscountAnim, onSavingsPositionReady, wonPrize })
                             </div>
                         </motion.div>
                     </div>
+                )}
+
+                {/* Verified Merchant Modal */}
+                {showVerifiedModal && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 z-[9999] bg-black/35 backdrop-blur-sm flex items-center justify-center p-5"
+                        onClick={() => setShowVerifiedModal(false)}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.9, y: 20 }}
+                            animate={{ scale: 1, y: 0 }}
+                            exit={{ scale: 0.9, y: 20 }}
+                            className="relative text-left bg-white/98 backdrop-blur-md px-5 pt-6 pb-5 rounded-3xl shadow-2xl border border-white/80 w-[280px] max-w-[90%]"
+                            onClick={e => e.stopPropagation()}
+                        >
+                            <button
+                                className="absolute top-3 right-3 w-7 h-7 bg-gray-100 text-gray-600 rounded-full flex items-center justify-center font-bold text-sm hover:bg-gray-200 transition-colors"
+                                onClick={() => setShowVerifiedModal(false)}
+                            >
+                                ✕
+                            </button>
+                            <div className="flex items-center gap-2.5 mb-3">
+                                <img src={zarliLogo} alt="Zarli" className="w-5 h-5 rounded-full bg-black object-contain" />
+                                <h3 className="text-[15px] font-extrabold text-gray-900 -tracking-[0.02em] m-0">About Zarli AI</h3>
+                            </div>
+                            <p className="text-[11.5px] leading-relaxed text-gray-800 mb-2.5">
+                                Zarli AI powers the next generation of interactive commerce. We partner with verified brands to provide <strong>authenticated deals</strong> and a <strong>secure, seamless checkout</strong>.
+                            </p>
+                            <p className="text-[11.5px] leading-relaxed text-gray-800 mb-0">
+                                Every discount you see here is unlocked by you and verified by our platform.
+                            </p>
+                            <div className="mt-3 pt-2 border-t border-gray-100 text-[10px] text-gray-500 leading-relaxed">
+                                Questions? Reach out at <span onClick={() => handleLinkClick("mailto:founders@zarli.ai")} className="text-orange-500 font-bold cursor-pointer">founders@zarli.ai</span>
+                                <br />
+                                <span onClick={() => handleLinkClick("https://zarli.ai/privacy-policy")} className="underline mr-2 cursor-pointer text-gray-500">Privacy Policy</span>
+                                <span className="text-gray-300">|</span>
+                                <span onClick={() => handleLinkClick("https://zarli.ai/terms-of-service")} className="underline ml-2 cursor-pointer text-gray-500">Terms of Service</span>
+                            </div>
+                        </motion.div>
+                    </motion.div>
                 )}
             </AnimatePresence>
         </div>
