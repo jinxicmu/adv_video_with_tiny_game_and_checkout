@@ -2,10 +2,15 @@ import React, { useRef, useEffect, useState } from 'react';
 import { Play, Volume2, VolumeX } from 'lucide-react';
 import hookVideo from '../assets/hook.mp4';
 
-const HookVideo = ({ onComplete }) => {
+import { logClick } from '../utils/logger';
+
+const HookVideo = ({ onComplete, timeElapsed }) => {
     const videoRef = useRef(null);
     const [isMuted, setIsMuted] = useState(false);
     const [isPlaying, setIsPlaying] = useState(false);
+    // Track if we already logged the video click (optional, but user said "every click", so maybe log every click on the video container?)
+    // User: "1st stage: video play, log clickContext as "Product_Video", clicktarget as "video_screen""
+    // Assuming logging every tap is fine.
 
     useEffect(() => {
         const attemptPlay = async () => {
@@ -43,6 +48,7 @@ const HookVideo = ({ onComplete }) => {
     };
 
     const handleVideoClick = () => {
+        logClick("Product_Video", "video_screen", timeElapsed);
         if (videoRef.current && isMuted) {
             videoRef.current.muted = false;
             setIsMuted(false);

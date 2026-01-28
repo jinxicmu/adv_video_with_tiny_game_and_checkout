@@ -152,7 +152,7 @@ function App() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <HookVideo onComplete={handleHookComplete} />
+            <HookVideo onComplete={handleHookComplete} timeElapsed={timeElapsed} />
           </motion.div>
         )}
 
@@ -165,7 +165,7 @@ function App() {
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.5 }}
           >
-            <MysteryGame onWin={handleGameComplete} />
+            <MysteryGame onWin={handleGameComplete} timeElapsed={timeElapsed} />
           </motion.div>
         )}
 

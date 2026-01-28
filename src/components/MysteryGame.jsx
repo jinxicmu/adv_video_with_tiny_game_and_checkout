@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { logClick } from '../utils/logger';
 import ScratchCard from './ScratchCard';
 import CouponCard from './CouponCard';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -6,7 +7,7 @@ import { Hand } from 'lucide-react'; // For finger hint
 import winSound from '../assets/win.mp3';
 import { triggerHaptic, HAPTIC_PATTERNS } from '../utils/haptics';
 
-const MysteryGame = ({ onWin }) => {
+const MysteryGame = ({ onWin, timeElapsed }) => {
     const [timeLeft, setTimeLeft] = useState(10);
     const [gameActive, setGameActive] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
@@ -117,10 +118,18 @@ const MysteryGame = ({ onWin }) => {
         }
     };
 
-    const handleInteraction = (interacting) => {
+    const handleCardInteraction = (index, interacting) => {
         if (!gameActive) return;
         setIsPaused(interacting);
         if (interacting && showHint) setShowHint(false);
+
+        if (interacting) {
+            const targets = ["top_left_card", "top_right_card", "bottom_left_card", "bottom_right_card"];
+            const target = targets[index];
+            if (target) {
+                logClick("game_play_scrach_card", target, timeElapsed);
+            }
+        }
     };
 
     return (
@@ -152,8 +161,10 @@ const MysteryGame = ({ onWin }) => {
                             isAutoRevealing={revealedCardId === id}
                             prizeLabel={getPrizeForCard(id).label}
                             onReveal={() => handleWin(id)}
-                            onInteract={handleInteraction}
+                            onInteract={(interacting) => handleCardInteraction(index, interacting)}
                         />
+
+
 
                         {/* Finger Hint on first card */}
                         {index === 0 && showHint && (
