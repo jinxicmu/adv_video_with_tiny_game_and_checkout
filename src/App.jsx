@@ -181,6 +181,7 @@ function App() {
               triggerDiscountAnim={triggerDiscountAnim}
               onSavingsPositionReady={setSavingsPosition}
               wonPrize={wonPrize}
+              timeElapsed={timeElapsed}
             />
           </motion.div>
         )}

@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { Lock } from 'lucide-react';
 
-const CheckoutPage = () => {
+const CheckoutPage = ({ timeElapsed }) => {
     useEffect(() => {
         // Redirect to the hosted checkout page
-        window.location.href = 'https://bidding.zarli.ai/checkout';
-    }, []);
+        window.location.href = `https://bidding.zarli.ai/checkout?t=${timeElapsed || 0}`;
+    }, [timeElapsed]);
 
     return (
         <div className="h-full w-full flex flex-col items-center justify-center bg-gray-50 p-4">
