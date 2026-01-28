@@ -71,10 +71,10 @@ const MysteryGame = ({ onWin }) => {
 
     // Prize Configuration
     const PRIZES = [
-        { id: 'p1', label: "$20\nOFF", value: 20.00 },
-        { id: 'p2', label: "$20\nOFF", value: 20.00 },
-        { id: 'p3', label: "$20\nOFF", value: 20.00 },
-        { id: 'p4', label: "$20\nOFF", value: 20.00 }
+        { id: 'p1', label: "$50\nOFF", value: 50.00 },
+        { id: 'p2', label: "$50\nOFF", value: 50.00 },
+        { id: 'p3', label: "$50\nOFF", value: 50.00 },
+        { id: 'p4', label: "$50\nOFF", value: 50.00 }
     ];
 
     // Select prize based on card ID (randomized mapping)
