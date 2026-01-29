@@ -17,7 +17,8 @@ const MysteryGame = ({ onWin, timeElapsed }) => {
 
     // Audio Refs using imported asset (inlined)
     const winAudioRef = useRef(new Audio(winSound));
-
+    const lastLogTime = useRef(-1.1); // Initialize to allow first log at 0
+    const MIN_LOG_INTERVAL_DURING_SCRACH = 2.0; // Minimum time interval between logs
     // Cards state
     const cards = [1, 2, 3, 4];
 
@@ -124,10 +125,13 @@ const MysteryGame = ({ onWin, timeElapsed }) => {
         if (interacting && showHint) setShowHint(false);
 
         if (interacting) {
-            const targets = ["top_left_card", "top_right_card", "bottom_left_card", "bottom_right_card"];
-            const target = targets[index];
-            if (target) {
-                logClick("game_play_scrach_card", target, timeElapsed);
+            if (timeElapsed - lastLogTime.current >= MIN_LOG_INTERVAL_DURING_SCRACH) {
+                const targets = ["top_left_card", "top_right_card", "bottom_left_card", "bottom_right_card"];
+                const target = targets[index];
+                if (target) {
+                    logClick("game_play_scrach_card", target, timeElapsed);
+                    lastLogTime.current = timeElapsed;
+                }
             }
         }
     };
